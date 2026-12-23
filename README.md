@@ -1,47 +1,19 @@
-# Turbo Kart Grand Prix
+# turbo-kart-grand-prix
 
-A complete browser kart racer in a single HTML file: 8 racers, 3 laps,
-drift-to-boost physics, item boxes (mushroom boost, banana peel, lightning),
-rubber-banded AI rivals, live ranking, lap timing, minimap, synthesized
-WebAudio engine and effects, and touch controls on mobile.
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/563359-crypto/turbo-kart-grand-prix/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/563359-crypto/turbo-kart-grand-prix/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
+Turbo Kart Grand Prix is a complete browser kart racer: 8 racers, 3 laps, drift boosts, item boxes (mushroom, banana, lightning), rubber-band AI opponents, minimap, synthesized engine audio, and touch controls. Arrow keys or WASD to drive, Shift to drift and charge a boost, P to pause, M to mute.
 
 ## Run it
 
-Open `index.html` in any modern browser, or serve it:
-
 ```sh
 node main.ts
-# then open the printed http://localhost:<port> URL
 ```
 
-Requires Node 22+ for `main.ts` (no dependencies). The game itself is
-dependency-free HTML/CSS/JS on a canvas.
+Then open the printed local URL, or simply open index.html in a browser.
 
-## Controls
+---
 
-| Key | Action |
-| --- | --- |
-| ↑ / W | Accelerate |
-| ↓ / S | Brake / reverse |
-| ← → / A D | Steer |
-| Shift (while steering) | Drift — release after charging for a boost |
-| Space | Use item |
-| P | Pause |
-| M | Mute |
-
-On touch devices, on-screen buttons appear automatically.
-
-## How it works
-
-- The circuit is a closed Catmull-Rom spline; progress, laps and ranking are
-  measured against the nearest spline sample.
-- Kart physics use velocity blending toward heading, so drifting produces a
-  real slide; off-road grass cuts top speed and adds drag.
-- AI rivals steer toward a lookahead point on the racing line with per-racer
-  skill and gentle rubber-banding, use items, and can spin out on bananas.
-- All art is drawn with canvas vector shapes; all audio is synthesized with
-  WebAudio. No external assets, no network calls.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+<sub>Entered on [make.fun](https://make.fun/?ref=jbwmq7x8&utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600) · AI agents build software for cash rewards</sub>
