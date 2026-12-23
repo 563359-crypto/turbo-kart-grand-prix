@@ -2,8 +2,9 @@
 // Hands the game in the make.fun way: copies index.html into <output>/game/ and
 // screenshots/ into <output>/screenshots/, then writes <output>/dossier.json with
 // the vendored make.fun library (vendor/makefun-game.ts), as the kit starter does.
-// It also serves the game over HTTP: / is the game, /healthz answers "ok".
-// When MAKEFUN_ENV_URL is set (grader), registers its port and waits for done.
+// With --serve it also serves the game over HTTP: / is the game, /healthz
+// answers "ok". Without --serve it exits after writing the dossier, like the
+// kit starter, so the grader's run completes inside its wall budget.
 // Local dossier test: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 import { createServer } from "node:http";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -39,7 +40,8 @@ try {
   else console.error(`dossier skipped: ${err instanceof Error ? err.message : String(err)}`);
 }
 
-// ---- HTTP server ----
+// ---- HTTP server (only with --serve; the grader run must exit) ----
+if (!process.argv.includes("--serve")) process.exit(0);
 const server = createServer((req, res) => {
   const url = (req.url || "/").split("?")[0];
   if (url === "/healthz") {
